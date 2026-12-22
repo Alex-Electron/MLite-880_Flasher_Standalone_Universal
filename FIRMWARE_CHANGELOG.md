@@ -8,6 +8,7 @@ Sources:
 - Live Telegram MCP lookup via Hermes on 2026-10-12: MLite-880 firmware topic, posts from 2026-10-11 through 2026-10-12.
 - Telegram post 490557 checked via its public embed on 2026-10-15; the downloaded 1.61 archive was checked locally.
 - Read-only Telegram lookup through Hermes on ThinkPad on 2026-10-15: context of 1.61 post 490557 and later messages through the morning of October 15; author messages 490558, 490559 and 490561 establish the language-selection change.
+- Read-only Telegram lookup through Hermes on ThinkPad on 2026-12-22: 1.62 archive and the author's Russian and English change lists (messages 512753–512759).
 
 All MLite-880 `.bin` files included in this repository are in [`Firmware/MLite-880/`](Firmware/MLite-880/). The [`Firmware/DSP4/`](Firmware/DSP4/) directory is reserved for a separate receiver family.
 
@@ -34,8 +35,95 @@ Firmware files the author actually attached to the chat:
 | 1.60 | `MLite880_1_60_021026_1016.zip`, `…_1325.zip`, `…_2044.zip` (three builds the same day; this repo has **2044**) | 2026-10-02 07:18 / 10:39 / 17:46 *(test / тестовая)* |
 | 1.60 | `MLite880_1_60_111026.zip` (newer test build; this repo has the extracted BIN) | 2026-10-11 16:00:57 UTC *(test / тестовая)* |
 | 1.61 | `MLite880_1_61_141026.zip` (this repo has the extracted BIN) | 2026-10-14 07:50:50 UTC |
+| 1.62 | `MLite880_1_62_181226.zip` (this repo has the extracted BIN) | 2026-12-22 08:10:17 UTC |
 
 Firmware 1.40 and 1.50 were never posted to the chat nor to «Прошивки» — the author calls both "interim" releases (1.40 was a factory-only build for new hardware, 1.50 leaked through the manufacturer and was effectively rolled into 1.51).
+
+---
+
+## [1.62] — 2026-12-18
+
+### English
+
+RX9CIM posted `MLite880_1_62_181226.zip` together with a Russian and an English change list in the MLite-880 technical topic on 2026-12-22 (messages 512753, 512754), and the same files in the firmware topic (512757–512759; identical archive, SHA-256 match). **The author states that none of these changes has been tested on the receiver.**
+
+Author's English change list (`Changelog_MLite880_1.62.txt`, verbatim; item 15 has no sub-items in the author's file):
+
+> Changes since version 1.61 (25.10.2026). Version number 1.62 (SW_SUBVWERSION 62, global/global_value.h) was set on 30.11.2026.
+> None of these changes has been tested on the receiver.
+>
+> 1. Time from RDS. New item in RADIO SETTINGS, page 4, item 1; it can be turned on or off. The clock is set from the RDS CT time stamp only after the next stamp arrives exactly one minute later.
+> 2. USB/LSB settings "separate" or "shared". New item in RADIO SETTINGS, page 4, item 2. With "shared", USB and LSB use the same step, filter type and filter edges. The default is "separate".
+> 3. CW decoder. Turned on in RADIO SETTINGS, page 4, item 3; works only in CW mode. Text scrolls across the screen from right to left, and an indicator in the corner lights up while the key is down.
+> 4. Settings reset. RADIO SETTINGS, page 4, item 4, with confirmation. Presets, memory cells and equalizers are not affected by the reset.
+> 5. SD card formatting. RADIO SETTINGS, page 4, item 5, with confirmation. The card is formatted as FAT16, FAT32 or exFAT depending on its size. Formatting will not start while recording or playback is running.
+> 6. Pseudo-stereo. AUDIO SETTINGS, page 4, item 1. Works in AM, SAM, CW, USB and LSB, and only on headphones.
+> 7. Scanning of the airband and 2 m in AM and NFM. The scan step is taken from the preset, including 8.33 kHz. A station is any signal above the SQL threshold. OTHER SETTINGS, item 2 is now called "AM/2m".
+> 8. S-meter in S-units. A new "S0…S9+NN" view was added, so there are now four views: off, bar, dBm, S-units.
+> 9. Key D on the main screen. If the backlight is at full brightness, D turns it off. If the backlight is dimmed or off, D or any other key turns it on.
+> 10. The encoder button in menus works like D (exit or cancel). During playback in Record it keeps its own functions.
+> 11. Settings by encoder. The encoder now changes the menu language, S-meter view, antenna type, WFM de-emphasis and attenuator. The attenuator can also be cycled with the button: 0 → 6 → … → 36 dB.
+> 12. Factory defaults for the SAM, NFM and WFM filters. They used to be zero, and WFM sounded muffled.
+> 13. The 8.33 kHz step no longer breaks the ICAO channel grid. Previously at 124.950 MHz the step got stuck or skipped a channel.
+> 14. AM and SAM now share the same step.
+> 15. Fixed software errors in frequency entry from the keypad:
+> 16. GEN no longer loses WFM after a reboot. At the upper edge of a preset, for example 108.0 MHz, GEN mode is no longer written into the preset.
+> 17. "Sticky" preset: the selected preset stays active as long as the frequency is within its limits.
+> 18. A memory cell applies its own mode and also the attenuator. The attenuator used to be stored but not applied.
+> 19. Memory cell menu:
+>     - scrolling no longer changes the step and filter of other modes and no longer writes the previewed cell to FRAM;
+>     - after a cell is deleted, the deleted cell is no longer heard;
+>     - the SQL threshold check of a cell has been fixed.
+> 20. Year 2149 on the SD3078 clock. If the chip reports a power loss or holds garbage, a default date is set at startup. In the date menu the year is limited to 2099, and the month and day to at least 1.
+> 21. A bad SD card no longer makes the receiver restart in a loop at startup through the watchdog.
+> 22. Silence in WFM recordings. Previously in WFM the level indicator showed a signal while silence was written to the file. Fixed. The WAV header also no longer loses the last block.
+
+File in this repo: [`Firmware/MLite-880/MLite880_v1.62_20261218.bin`](Firmware/MLite-880/MLite880_v1.62_20261218.bin), identical to `MLite880_1_62_181226.bin` extracted from the downloaded ZIP. Size: **2,097,152 bytes**; SHA-256: `bf89597c76245fcd1b098ebbb73bda709c19240b7e12cc4a9516e83c86ada4db`; CRC32: `0xE7AAE5C1`.
+
+Source archive SHA-256: `0330318ded7439b95d7927feb17902220aa6548db350633a1f9165bac84c0850`. Archive integrity passed. Receiver flashing was not performed for this addition.
+
+Sources: [author's archive](https://t.me/MalahitReceiver/409671/512754), [Russian change list](https://t.me/MalahitReceiver/409671/512753), [English change list](https://t.me/MalahitReceiver/212201/512758).
+
+### Русский
+
+RX9CIM выложил `MLite880_1_62_181226.zip` вместе со списками изменений на русском и английском в технической теме MLite-880 22 декабря 2026 года (сообщения 512753, 512754) и те же файлы в разделе прошивок (512757–512759; архив идентичен, SHA-256 совпадает). **Автор пишет, что ни одна из правок на приёмнике не проверялась.**
+
+Перечень изменений автора (`Перечень изменений_MLite880_1.62.txt`, дословно; у пункта 15 в файле автора нет подпунктов):
+
+> Изменения после версии 1.61 (25.10.2026). Номер 1.62 (SW_SUBVWERSION 62, global/global_value.h) установлен 30.11.2026.
+> Ни одна из правок на приёмнике не проверялась.
+>
+> 1. Время по RDS. Новый пункт RADIO SETTINGS, стр. 4, п. 1, можно включить или выключить. Часы ставятся по метке RDS CT только после того, как следующая метка пришла ровно через минуту.
+> 2. Настройки USB/LSB «разные» или «одинаковые». Новый пункт RADIO SETTINGS, стр. 4, п. 2. При «одинаковых» у USB и LSB общие шаг, тип фильтра и границы фильтров. По умолчанию стоит «разные».
+> 3. Декодер CW. Включается в RADIO SETTINGS, стр. 4, п. 3, работает только в режиме CW. На экране справа налево бежит текст, в углу горит индикатор нажатия ключа.
+> 4. Сброс настроек. RADIO SETTINGS, стр. 4, п. 4, с подтверждением. Пресеты, ячейки памяти и эквалайзеры сброс не затрагивает.
+> 5. Форматирование SD-карты. RADIO SETTINGS, стр. 4, п. 5, с подтверждением. Карта форматируется в FAT16, FAT32 или exFAT в зависимости от размера. Во время записи или воспроизведения форматирование не запустится.
+> 6. Псевдостерео. AUDIO SETTINGS, стр. 4, п. 1. Работает в AM, SAM, CW, USB и LSB, и только в наушниках.
+> 7. Сканирование авиадиапазона и 2 м в AM и NFM. Шаг сканирования берётся из пресета, включая 8,33 кГц. Станцией считается сигнал выше порога SQL. Пункт OTHER SETTINGS, п. 2 теперь называется «AM/2m».
+> 8. S-метр в баллах. Добавлен вид «S0…S9+NN», теперь видов четыре: выкл., шкала, dBm, баллы.
+> 9. Клавиша D на главном экране. Если подсветка горит в полную силу, D её гасит. Если подсветка притушена или погасла, D и любая другая клавиша её включают.
+> 10. Кнопка энкодера в меню работает как D (выход или отмена). При воспроизведении в Record у неё остаются свои функции.
+> 11. Настройки энкодером. Энкодером теперь меняются язык меню, вид S-метра, тип антенны, деэмфазис WFM и аттенюатор. Аттенюатор и кнопкой переключается по кругу: 0 → 6 → … → 36 дБ.
+> 12. Заводские значения фильтров SAM, NFM и WFM. Раньше там были нули, и WFM звучал глухо.
+> 13. Шаг 8,33 кГц больше не сбивает сетку ICAO. Раньше на 124,950 МГц шаг залипал или проскакивал канал.
+> 14. AM и SAM теперь используют общий шаг.
+> 15. Исправлены программные ошибки при вводе частоты с клавиатуры:
+> 16. GEN не теряет WFM после перезагрузки. На верхней границе пресета, например 108,0 МГц, режим GEN больше не записывается в пресет.
+> 17. Пресет «липкий»: выбранный пресет держится, пока частота внутри его границ.
+> 18. Ячейка памяти применяет свой режим, а также аттенюатор. Аттенюатор раньше хранился, но не применялся.
+> 19. Меню ячеек:
+>     - листание больше не меняет шаг и фильтр других режимов и не записывает просмотренную ячейку во FRAM;
+>     - после удаления ячейки больше не звучит удалённая;
+>     - порог SQL при проверке ячейки исправлен.
+> 20. Год 2149 у часов SD3078. Если микросхема сообщает о потере питания или в ней мусор, при старте ставится дата по умолчанию. В меню даты год ограничен 2099, месяц и день — не меньше 1.
+> 21. Плохая SD-карта больше не перезапускает приёмник по кругу при старте через сторожевой таймер.
+> 22. Тишина в записи WFM. Раньше в WFM индикатор уровня показывал сигнал, а в файл писалась тишина. Исправлено. Заодно в заголовке WAV теперь не теряется последний блок.
+
+Файл в репозитории: [`Firmware/MLite-880/MLite880_v1.62_20261218.bin`](Firmware/MLite-880/MLite880_v1.62_20261218.bin), побайтно совпадает с `MLite880_1_62_181226.bin` из скачанного ZIP. Размер: **2 097 152 байта**; SHA-256: `bf89597c76245fcd1b098ebbb73bda709c19240b7e12cc4a9516e83c86ada4db`; CRC32: `0xE7AAE5C1`.
+
+SHA-256 исходного архива: `0330318ded7439b95d7927feb17902220aa6548db350633a1f9165bac84c0850`. Целостность архива проверена. Прошивка приёмника при добавлении не выполнялась.
+
+Источники: [архив автора](https://t.me/MalahitReceiver/409671/512754), [перечень изменений](https://t.me/MalahitReceiver/409671/512753), [английский список](https://t.me/MalahitReceiver/212201/512758).
 
 ---
 

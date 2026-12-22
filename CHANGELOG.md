@@ -5,12 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.10.0] - 2026-12-22
 
 ### Added
 - Single-file Windows WinUSB setup for MALAHIT receivers exposing STM32 DFU `0483:DF11`; original libwdi/QMK and Zadig tools are embedded unchanged. The helper checks the present device count, rechecks after elevation, and verifies the bound WinUSB service. See [source and limitations](tools/dfu-driver/README.md).
 - Web Flasher **v0.1.23**: USB help dialog with a direct EXE download, five UI languages and platform-specific advice. Cancelling the chooser no longer produces driver advice. Browser permission errors do not offer a driver installer. The exact device returned by the chooser is used, and failed opening attempts release USB handles.
 - Added MLite-880 firmware **1.61 dated 2026-10-14** as `Firmware/MLite-880/MLite880_v1.61_20261014.bin`, extracted unchanged from the author's Telegram archive. The existing command-line and web flashers discover it automatically. Source and checksums are in [firmware notes](FIRMWARE_CHANGELOG.md).
+- Added MLite-880 firmware **1.62 dated 2026-12-18** as `Firmware/MLite-880/MLite880_v1.62_20261218.bin`, extracted unchanged from the author's Telegram archive. The author's change list has 22 items (CW decoder, RDS clock, pseudo-stereo, airband and 2 m scanning, many fixes); the author states that none of the changes has been tested on the receiver. Details and checksums are in [firmware notes](FIRMWARE_CHANGELOG.md).
+
+### Changed
+- Bumped the command-line flasher version to **2.10.0** and updated the included-firmware note in both READMEs.
 
 ## [2.9.0] - 2026-10-13
 
