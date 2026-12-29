@@ -9,6 +9,7 @@ Sources:
 - Telegram post 490557 checked via its public embed on 2026-10-15; the downloaded 1.61 archive was checked locally.
 - Read-only Telegram lookup through Hermes on ThinkPad on 2026-10-15: context of 1.61 post 490557 and later messages through the morning of October 15; author messages 490558, 490559 and 490561 establish the language-selection change.
 - Read-only Telegram lookup through Hermes on ThinkPad on 2026-12-22: 1.62 archive and the author's Russian and English change lists (messages 512753–512759).
+- Read-only Telegram lookup on 2026-12-29: RX9CIM's 1.63 archive (516483) and adjacent test request/change note (516484); English translation made with DeepL.
 
 All MLite-880 `.bin` files included in this repository are in [`Firmware/MLite-880/`](Firmware/MLite-880/). The [`Firmware/DSP4/`](Firmware/DSP4/) directory is reserved for a separate receiver family.
 
@@ -36,8 +37,37 @@ Firmware files the author actually attached to the chat:
 | 1.60 | `MLite880_1_60_111026.zip` (newer test build; this repo has the extracted BIN) | 2026-10-11 16:00:57 UTC *(test / тестовая)* |
 | 1.61 | `MLite880_1_61_141026.zip` (this repo has the extracted BIN) | 2026-10-14 07:50:50 UTC |
 | 1.62 | `MLite880_1_62_181226.zip` (this repo has the extracted BIN) | 2026-12-22 08:10:17 UTC |
+| 1.63 | `MLite880_1_63_291226.zip` (this repo has the extracted BIN) | 2026-12-29 13:04:53 UTC *(test build)* |
 
 Firmware 1.40 and 1.50 were never posted to the chat nor to «Прошивки» — the author calls both "interim" releases (1.40 was a factory-only build for new hardware, 1.50 leaked through the manufacturer and was effectively rolled into 1.51).
+
+---
+
+## [1.63] — 2026-12-29
+
+### English
+
+RX9CIM posted `MLite880_1_63_291226.zip` in the MLite-880 technical topic on 2026-12-29 at 13:04:53 UTC. **Test build: the author asks users to test it; this is not a claim of receiver validation.** No separate 1.63 change-list attachment was found at publication time; the changelog below is the author's adjacent message, translated into English with DeepL:
+
+> Please test this. The range of the S-meter has been increased. The SQL corresponds to the S-meter
+
+### Русский
+
+RX9CIM опубликовал `MLite880_1_63_291226.zip` в техническом топике MLite-880 29.12.2026 в 13:04:53 UTC. **Тестовая сборка: автор просит протестировать её; проверка на приёмнике этим не подтверждается.** Отдельного файла списка изменений 1.63 на момент публикации не найдено. Следующее сообщение автора, дословно:
+
+> Прошу потестить. Увеличен диапазон S метра. SQL соответствует S метру
+
+### File verification
+
+- Repository file: `Firmware/MLite-880/MLite880_v1.63_20261229.bin`.
+- Original BIN: `MLite880_1_63_291226.bin`; size: **2,097,152 bytes**.
+- BIN SHA-256: `928bbb7e83c1910e46dd10b96cf57e058d73eb51591a9f2022d1b2311f90a4d8`.
+- BIN CRC32: `9639c5e9`.
+- ZIP: `MLite880_1_63_291226.zip`; size: **1,571,878 bytes**.
+- ZIP SHA-256: `a9def226da88fe5d841fdbac24cf760abcb434fd7b7202f95ac94bf36507393e`.
+- ZIP integrity checked; the BIN was extracted unchanged. **Receiver flashing was not performed.**
+- [Author's archive](https://t.me/MalahitReceiver/409671/516483).
+- [Author's test request and change note](https://t.me/MalahitReceiver/409671/516484).
 
 ---
 

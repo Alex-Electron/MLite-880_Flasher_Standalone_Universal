@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-29
+
+### Added
+- Added MLite-880 firmware **1.63 dated 2026-12-29** as `Firmware/MLite-880/MLite880_v1.63_20261229.bin`, extracted unchanged from RX9CIM's Telegram archive. **Test build: the author asks users to test it.** The author's note reports an increased S-meter range and SQL corresponding to the S-meter. Source, exact note, translation and checksums are in [firmware notes](FIRMWARE_CHANGELOG.md).
+
+### Changed
+- Bumped the command-line flasher version to **2.11.0** and updated the included-firmware note in both READMEs.
+
 ## [2.10.0] - 2026-12-22
 
 ### Added
