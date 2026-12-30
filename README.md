@@ -1,4 +1,4 @@
-# Malachite DSP (MLite-880) Universal Flasher v2.11.0
+# Malachite DSP (MLite-880) Universal Flasher v2.12.0
 
 **🌐 Language:** English · [Русский (Russian) →](README_RU.md)
 **📋 Changelog:** [CHANGELOG.md](CHANGELOG.md) (flasher version history)
@@ -54,7 +54,7 @@ Once the folder is on your computer, follow the flashing steps below.
 
 ## 🚀 How to Flash Firmware
 
-1. All included MLite-880 firmware `.bin` files, including **1.63 dated December 29, 2026** (test build; the author asks for testing), are in `Firmware/MLite-880/`. Put future MLite-880 `.bin` files in that same directory; the flasher will detect them automatically. Keep DSP4 images in `Firmware/DSP4/` when support for that model is added.
+1. All included MLite-880 firmware `.bin` files, including **1.63 dated December 30, 2026** (rebuilt by the author after the December 29 test build), are in `Firmware/MLite-880/`. Put future MLite-880 `.bin` files in that same directory; the flasher will detect them automatically. Keep DSP4 images in `Firmware/DSP4/` when support for that model is added.
 2. Connect your receiver to your computer via USB.
 3. Put the receiver into **DFU mode**: Press and hold the **1** button, turn on the radio, wait for 3 seconds, then release the **1** button. The radio will now be in DFU mode.
 4. Run the flasher:

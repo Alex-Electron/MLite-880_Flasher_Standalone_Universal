@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-30
+
+### Added
+- Added MLite-880 firmware **1.63 dated 2026-12-30** as `Firmware/MLite-880/MLite880_v1.63_20261230.bin`, extracted unchanged from RX9CIM's Telegram archive `MLite880_1_63_301226.zip`. It is a different binary from the 2026-12-29 1.63 test build, which stays in the repository. **The author posted this build without a change list**; shortly before it he wrote that he had found the bug. A user reported that clicks when tuning across strong HF broadcast stations are gone, and the author replied that it was good the firmware fixed the clicks. Source, exact quotes, translations and checksums are in [firmware notes](FIRMWARE_CHANGELOG.md).
+
+### Changed
+- Bumped the command-line flasher version to **2.12.0** and updated the included-firmware note in both READMEs.
+
 ## [2.11.0] - 2026-12-29
 
 ### Added

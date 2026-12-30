@@ -10,6 +10,7 @@ Sources:
 - Read-only Telegram lookup through Hermes on ThinkPad on 2026-10-15: context of 1.61 post 490557 and later messages through the morning of October 15; author messages 490558, 490559 and 490561 establish the language-selection change.
 - Read-only Telegram lookup through Hermes on ThinkPad on 2026-12-22: 1.62 archive and the author's Russian and English change lists (messages 512753–512759).
 - Read-only Telegram lookup on 2026-12-29: RX9CIM's 1.63 archive (516483) and adjacent test request/change note (516484); English translation made with DeepL.
+- Read-only Telegram lookup on 2026-12-30: RX9CIM's second 1.63 archive (516642), his preceding message (516625), the user report replying to the archive (516683) and the author's reply (516749); English translations made with DeepL.
 
 All MLite-880 `.bin` files included in this repository are in [`Firmware/MLite-880/`](Firmware/MLite-880/). The [`Firmware/DSP4/`](Firmware/DSP4/) directory is reserved for a separate receiver family.
 
@@ -38,8 +39,61 @@ Firmware files the author actually attached to the chat:
 | 1.61 | `MLite880_1_61_141026.zip` (this repo has the extracted BIN) | 2026-10-14 07:50:50 UTC |
 | 1.62 | `MLite880_1_62_181226.zip` (this repo has the extracted BIN) | 2026-12-22 08:10:17 UTC |
 | 1.63 | `MLite880_1_63_291226.zip` (this repo has the extracted BIN) | 2026-12-29 13:04:53 UTC *(test build)* |
+| 1.63 | `MLite880_1_63_301226.zip` (newer build; this repo has the extracted BIN) | 2026-12-29 20:12:39 UTC |
 
 Firmware 1.40 and 1.50 were never posted to the chat nor to «Прошивки» — the author calls both "interim" releases (1.40 was a factory-only build for new hardware, 1.50 leaked through the manufacturer and was effectively rolled into 1.51).
+
+---
+
+## [1.63] — 2026-12-30
+
+### English
+
+RX9CIM posted `MLite880_1_63_301226.zip` in the MLite-880 technical topic on 2026-12-29 at 20:12:39 UTC, without a caption. It is a different binary from the 2026-12-29 1.63 test build below. **The author published no change list for this build; receiver stability has not been validated by the repository maintainer.**
+
+The author's message before the archive, translated into English with DeepL:
+
+> I finally found the error
+
+(2026-12-29 19:21:54 UTC, 51 minutes before the archive.)
+
+User report in reply to the archive, translated with DeepL ("ATR" in the DeepL output corrected to "ATT"):
+
+> I installed this firmware. I did not perform a factory reset. There are NO clicks when tuning to powerful stations on all evening shortwave broadcast bands, using an external antenna with a high output level, on the very same stations where clicks occurred (as shown earlier in all my videos). The ATT is set to zero.
+
+Author's reply, translated with DeepL:
+
+> You have strong signals and a good antenna; I didn't have that. But it's good that the firmware update fixed the clicking noise.
+
+### Русский
+
+RX9CIM опубликовал `MLite880_1_63_301226.zip` в техническом топике MLite-880 29.12.2026 в 20:12:39 UTC, без подписи. Это другой бинарный файл, чем тестовая сборка 1.63 от 29.12.2026 ниже. **Списка изменений к этой сборке автор не публиковал; стабильность на приёмнике сопровождающим репозитория не проверена.**
+
+Сообщение автора перед архивом (29.12.2026 19:21:54 UTC, за 51 минуту до архива), дословно:
+
+> Все таки нашел ошибку
+
+Отзыв пользователя в ответ на архив, дословно:
+
+> Установил эту прошивку. Сброс к заводским настройкам не делал. Щелчков НЕТ при перестройке по мощным станциям, на всех вечерних вещательных диапазонах КВ, со внешней антенной имеющей высокий выходной уровень, на тех же станциях, на которых были щелчки (показанные ранее на всех моих видео). АТТ по нулям.
+
+Ответ автора, дословно:
+
+> у вас мощные сигналы и хорошая антенна, у меня такого не было. Но хорошо что прошивка щелчки исправила
+
+### File verification
+
+- Repository file: `Firmware/MLite-880/MLite880_v1.63_20261230.bin`.
+- Original BIN: `MLite880_1_63_301226.bin`; size: **2,097,152 bytes**.
+- BIN SHA-256: `4051d02bece0e242a50a0b52cba1ae8305de0143e93064bdf248cb0ef091dca1`.
+- BIN CRC32: `bbd7e1b5`.
+- ZIP: `MLite880_1_63_301226.zip`; size: **1,673,887 bytes**.
+- ZIP SHA-256: `560cde930627be63045f4635ffe5ee64e4cd7de0f5dca2052c543a00551727fa`.
+- ZIP integrity checked; the BIN was extracted unchanged. **Receiver flashing was not performed.**
+- [Author's archive](https://t.me/MalahitReceiver/409671/516642).
+- [Author: "found the bug"](https://t.me/MalahitReceiver/409671/516625).
+- [User report](https://t.me/MalahitReceiver/409671/516683).
+- [Author's reply](https://t.me/MalahitReceiver/409671/516749).
 
 ---
 
